@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>핏밥 개인정보 처리방침 · FitBap Privacy Policy</title>
+<style>
+  :root { color-scheme: light dark; --accent: #FF8A3D; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+         max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.7; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; border-left: 4px solid var(--accent); padding-left: 10px; }
+  .meta { color: #888; font-size: .9rem; }
+  nav a { margin-right: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { border: 1px solid #8884; padding: 8px; text-align: left; vertical-align: top; }
+  hr { margin: 48px 0; border: none; border-top: 1px solid #8884; }
+</style>
+</head>
+<body>
+<nav><a href="#ko">한국어</a><a href="#en">English</a></nav>
+
+<section id="ko">
+<h1>핏밥 개인정보 처리방침</h1>
+<p class="meta">시행일: 2026년 12월 7일</p>
+
+<p>핏밥(FitBap, 이하 "앱")은 식사와 움직임을 기록해 하루 칼로리 예산을 알려 주는 앱입니다.
+앱은 계정이나 로그인 없이 동작하며, 기록은 기본적으로 사용자의 기기 안에만 저장됩니다.
+이 방침은 앱이 어떤 정보를 다루고, 무엇을 기기 밖으로 보내는지 설명합니다.</p>
+
+<h2>1. 기기 안에만 저장하는 정보</h2>
+<p>아래 정보는 사용자의 기기에만 저장되며, 개발자나 서버로 보내지 않습니다. 앱을 삭제하면 함께 삭제됩니다.</p>
+<ul>
+  <li>식사 기록(음식 이름, 양, 칼로리, 영양소, 시간)</li>
+  <li>몸 정보와 목표(성별, 생년월일, 키, 체중, 목표 체중, 임신·수유 여부)</li>
+  <li>식사 사진(기록에 붙여 보여 주는 사진, 위치 정보를 지운 뒤 저장)</li>
+  <li>언어, 지역, 식사 알림 시간 등 설정</li>
+</ul>
+
+<h2>2. 서버로 보내는 정보: 음식 사진 분석</h2>
+<p>사용자가 사진으로 식사를 기록할 때에만 다음 정보를 앱의 분석 서버(Cloudflare Workers에서 동작)로 보냅니다.</p>
+<table>
+  <tr><th>보내는 것</th><th>목적</th><th>보관</th></tr>
+  <tr><td>음식 사진 (위치 등 사진 속 부가 정보는 지운 뒤 전송)</td><td>사진 속 음식과 양을 알아내기 위해</td><td>앱 서버는 저장하지 않고 분석 결과만 돌려줍니다</td></tr>
+  <tr><td>앱 언어</td><td>결과를 같은 언어로 돌려주기 위해</td><td>저장하지 않습니다</td></tr>
+  <tr><td>무작위 기기 식별자 (앱이 만든 임의의 값, 이름·이메일·전화번호와 연결되지 않음)</td><td>하루 분석 횟수를 제한하기 위해</td><td>날짜별 사용 횟수만 기록하고 2일 뒤 자동 삭제</td></tr>
+</table>
+<p>서버 로그에는 사진이나 분석 결과가 아니라, 사용한 AI 모델 이름·처리 시간·토큰 수 같은 기술 정보만 남습니다.</p>
+
+<h2>3. 사진 분석에 쓰는 AI 서비스</h2>
+<p>분석 서버는 사진을 아래 AI 서비스에 보내 음식을 알아봅니다.</p>
+<ul>
+  <li><strong>Google Gemini API (기본)</strong> — 현재 Gemini API의 무료 등급을 사용합니다.
+    무료 등급에서는 <strong>Google이 서비스를 개선하기 위해 보낸 사진과 결과를 사용하고, 사람이 검토할 수도 있습니다.</strong>
+    자세한 내용은 <a href="https://ai.google.dev/gemini-api/terms">Gemini API 추가 서비스 약관</a>과
+    <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>을 참고하세요.</li>
+  <li><strong>Anthropic Claude API (Gemini가 응답하지 못할 때만)</strong> — Anthropic은 API로 받은 입력을 기본적으로 모델 학습에 쓰지 않습니다.
+    자세한 내용은 <a href="https://www.anthropic.com/legal/privacy">Anthropic 개인정보처리방침</a>을 참고하세요.</li>
+</ul>
+<p>그러므로 <strong>음식만 찍고, 얼굴·서류·화면 등 개인정보가 사진에 담기지 않게</strong> 해 주세요.
+사진 분석을 쓰지 않고 글, 음성, 바코드로 기록하면 사진은 기기 밖으로 나가지 않습니다.</p>
+
+<h2>4. Apple 건강 / Health Connect</h2>
+<p>사용자가 허용한 경우에만 다음 항목을 읽고 씁니다. 건강 데이터는 <strong>기기 밖으로 보내지 않으며</strong>, 광고나 마케팅에 쓰거나 판매하지 않습니다.</p>
+<ul>
+  <li>읽기: 걸음 수, 걷기·달리기 거리, 운동 기록, 운동 시간, 활동 칼로리, 안정 시 칼로리, 오른 층, 체중, 키, 성별, 생년월일</li>
+  <li>쓰기: 앱에서 입력한 체중(사용자가 원할 때)</li>
+</ul>
+<p>권한은 언제든 iPhone의 설정 → 건강 → 데이터 접근 및 기기 → FitBap(안드로이드는 Health Connect 설정)에서 바꿀 수 있습니다.</p>
+
+<h2>5. 카메라, 사진, 마이크, 알림</h2>
+<ul>
+  <li><strong>카메라·사진</strong>: 음식 사진을 찍거나 고르고, 바코드를 읽을 때 씁니다. 바코드 상품 정보는 앱 안의 목록에서 찾습니다.</li>
+  <li><strong>마이크·음성 인식</strong>: 말로 식사를 기록할 때 씁니다. 음성은 <strong>기기 안에서만</strong> 글로 바뀌며 서버로 보내지 않습니다.</li>
+  <li><strong>알림</strong>: 사용자가 정한 식사 시간에 기기에서 직접 알림을 보냅니다.</li>
+</ul>
+
+<h2>6. 하지 않는 것</h2>
+<ul>
+  <li>계정을 만들거나 이름·이메일·전화번호를 받지 않습니다.</li>
+  <li>광고를 보여 주거나, 다른 앱·웹사이트를 넘나드는 추적을 하지 않습니다.</li>
+  <li>개인정보나 건강 데이터를 판매하지 않습니다.</li>
+</ul>
+
+<h2>7. 정보 삭제</h2>
+<p>앱을 삭제하면 기기에 저장된 기록과 사진이 모두 삭제됩니다. 앱 서버에는 사진과 기록을 저장하지 않으며,
+하루 사용 횟수 기록은 2일 뒤 자동으로 삭제됩니다. Apple 건강에 저장한 체중은 건강 앱에서 지울 수 있습니다.</p>
+
+<h2>8. 의료 정보 아님</h2>
+<p>앱이 보여 주는 칼로리와 영양 정보는 추정치이며, 의료 기기가 아니고 진단이나 치료를 위한 것이 아닙니다.
+18세 미만은 감량 목표를 정할 수 없습니다.</p>
+
+<h2>9. 방침의 변경과 문의</h2>
+<p>이 방침이 바뀌면 이 페이지에 시행일과 함께 알립니다. 문의: <a href="mailto:hansol9@gmail.com">hansol9@gmail.com</a></p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>FitBap Privacy Policy</h1>
+<p class="meta">Effective: December 7, 2026</p>
+
+<p>FitBap ("the app") helps you log meals and movement and shows your daily calorie budget.
+It works without an account or sign-in, and your records stay on your device by default.
+This policy explains what the app handles and what leaves your device.</p>
+
+<h2>1. Stored only on your device</h2>
+<p>The following stays on your device and is never sent to the developer or any server. It is deleted when you delete the app.</p>
+<ul>
+  <li>Meal logs (food names, amounts, calories, nutrients, times)</li>
+  <li>Body info and goals (sex, birth date, height, weight, goal weight, pregnancy or nursing)</li>
+  <li>Meal photos shown with your logs (saved with location data removed)</li>
+  <li>Settings such as language, region and meal reminder times</li>
+</ul>
+
+<h2>2. Sent to the server: meal photo analysis</h2>
+<p>Only when you log a meal with a photo, the app sends the following to its analysis server (running on Cloudflare Workers).</p>
+<table>
+  <tr><th>What</th><th>Why</th><th>Retention</th></tr>
+  <tr><td>The meal photo (location and other embedded data removed first)</td><td>To recognize the food and portion</td><td>The app's server does not store it; it only returns the result</td></tr>
+  <tr><td>App language</td><td>To answer in the same language</td><td>Not stored</td></tr>
+  <tr><td>A random device ID created by the app (not linked to your name, email or phone)</td><td>To limit analyses per day</td><td>Only a daily count is kept, deleted automatically after 2 days</td></tr>
+</table>
+<p>Server logs contain only technical details such as the AI model used, timing and token counts, not your photo or results.</p>
+
+<h2>3. AI services used for photo analysis</h2>
+<ul>
+  <li><strong>Google Gemini API (default)</strong> — the app currently uses the Gemini API free tier.
+    On the free tier, <strong>Google may use submitted photos and results to improve its services, and people may review them.</strong>
+    See the <a href="https://ai.google.dev/gemini-api/terms">Gemini API Additional Terms</a> and the
+    <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+  <li><strong>Anthropic Claude API (only if Gemini cannot answer)</strong> — by default Anthropic does not train models on API inputs.
+    See the <a href="https://www.anthropic.com/legal/privacy">Anthropic Privacy Policy</a>.</li>
+</ul>
+<p>Please <strong>photograph only your food</strong> and keep faces, documents and screens out of the frame.
+If you log by text, voice or barcode instead, no photo leaves your device.</p>
+
+<h2>4. Apple Health / Health Connect</h2>
+<p>Only with your permission, the app reads and writes the items below. Health data <strong>never leaves your device</strong> and is never used for advertising or sold.</p>
+<ul>
+  <li>Read: steps, walking and running distance, workouts, exercise time, active energy, resting energy, flights climbed, weight, height, sex, birth date</li>
+  <li>Write: weight you enter in the app (when you choose to)</li>
+</ul>
+<p>You can change these permissions anytime in Settings → Health → Data Access &amp; Devices → FitBap (or in Health Connect on Android).</p>
+
+<h2>5. Camera, photos, microphone and notifications</h2>
+<ul>
+  <li><strong>Camera and photos</strong>: to take or choose meal photos and scan barcodes. Barcode products are looked up in a list inside the app.</li>
+  <li><strong>Microphone and speech recognition</strong>: to log meals by voice. Speech is turned into text <strong>on your device only</strong> and is never sent to a server.</li>
+  <li><strong>Notifications</strong>: meal reminders are scheduled on your device at times you choose.</li>
+</ul>
+
+<h2>6. What the app does not do</h2>
+<ul>
+  <li>No accounts; it never asks for your name, email or phone number.</li>
+  <li>No ads and no tracking across other apps or websites.</li>
+  <li>It never sells personal or health data.</li>
+</ul>
+
+<h2>7. Deleting your data</h2>
+<p>Deleting the app removes all logs and photos stored on your device. The app's server stores no photos or logs,
+and the daily usage count is deleted automatically after 2 days. Weight saved to Apple Health can be deleted in the Health app.</p>
+
+<h2>8. Not medical advice</h2>
+<p>Calorie and nutrition figures are estimates. The app is not a medical device and is not for diagnosis or treatment.
+People under 18 cannot set a weight-loss goal.</p>
+
+<h2>9. Changes and contact</h2>
+<p>If this policy changes, this page will show the new effective date. Contact: <a href="mailto:hansol9@gmail.com">hansol9@gmail.com</a></p>
+</section>
+</body>
+</html>
